@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 260px;
+    }
+    .display {
+      background: #222;
+      color: #fff;
+      font-size: 2em;
+      padding: 10px;
+      border-radius: 4px;
+      text-align: right;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .buttons button {
+      font-size: 1.2em;
+      padding: 16px 0;
+      border: none;
+      border-radius: 4px;
+      background: #eee;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .buttons button.operator {
+      background: #f7b731;
+      color: #fff;
+    }
+    .buttons button.equal {
+      background: #3867d6;
+      color: #fff;
+      grid-column: span 2;
+    }
+    .buttons button.clear {
+      background: #eb3b5a;
+      color: #fff;
+      grid-column: span 2;
+    }
+    .buttons button:hover {
+      background: #d1d8e0;
+    }
+    .buttons button.operator:hover,
+    .buttons button.equal:hover,
+    .buttons button.clear:hover {
+      filter: brightness(0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button class="operator" onclick="press('/')">÷</button>
+      
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button class="operator" onclick="press('*')">&times;</button>
+      
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button class="operator" onclick="press('-')">−</button>
+      
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button class="operator" onclick="press('+')">+</button>
+      
+      <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+  </div>
+  <script>
+    let display = document.getElementById('display');
+    let input = '';
+    function press(val) {
+      if (input === '' && (val === '+' || val === '-' || val === '*' || val === '/')) {
+        return; // Do not allow operator as first input
+      }
+      input += val;
+      display.textContent = input;
+    }
+    function calculate() {
+      try {
+        let result = eval(input);
+        display.textContent = result;
+        input = result.toString();
+      } catch {
+        display.textContent = 'Error';
+        input = '';
+      }
+    }
+    function clearDisplay() {
+      input = '';
+      display.textContent = '0';
+    }
+  </script>
+</body>
+</html>
